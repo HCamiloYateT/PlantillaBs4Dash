@@ -3,15 +3,18 @@ header <- bs4Dash::bs4DashNavbar(status = "white", border = FALSE,
   controlbarIcon = shiny::icon("gears"),
   title = bs4Dash::dashboardBrand(title = tit_app, href = url_portal, image = .logo_url),
   leftUi = shiny::tags$li(class = "dropdown template-user",
-    shiny::uiOutput("user", inline = TRUE), shiny::tags$span(`aria-hidden` = "true", "|"),
+    shiny::uiOutput("user", inline = TRUE),
+    shiny::tags$span(class = "template-user-separador", `aria-hidden` = "true", "|"),
     shiny::uiOutput("groups", inline = TRUE),
-    racafeShiny::Boton("BTN_Actualizar", label = NULL, icono = "sync", size = "xxs", titulo = "Actualizar",
-                       color_fondo = "#6c757d", color_hover = "#DA291C"),
     shiny::tagAppendAttributes(
-      racafeForms::racafeButtonDownload("BTN_Descargar", label = NULL, size = "xxs"),
+      racafeForms::racafeButton("BTN_Actualizar", NULL, icon = "sync", variant = "secondary", size = "md",
+                                title = "Actualizar"),
+      `aria-label` = "Actualizar"),
+    shiny::tagAppendAttributes(
+      racafeForms::racafeButtonDownload("BTN_Descargar", label = NULL, size = "md"),
       title = "Descargar registros", `aria-label` = "Descargar registros"),
     shiny::tagAppendAttributes(
-      racafeForms::racafeButton("BTN_Ayuda", NULL, icon = "circle-question", variant = "secondary", size = "xxs",
+      racafeForms::racafeButton("BTN_Ayuda", NULL, icon = "circle-question", variant = "secondary", size = "md",
                                 title = "Ayuda"),
       `aria-label` = "Ayuda")),
   rightUi = racafeModulos::MenuHeaderUI("menu_avisos", icon = shiny::icon("bell"), title = "Avisos"))

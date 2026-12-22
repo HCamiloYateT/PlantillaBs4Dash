@@ -14,7 +14,7 @@
 ## Interfaz y servidor ----
 .demo_ui <- function(id, ns = shiny::NS(id)) {
   shiny::tagList(
-    shiny::fluidRow(shiny::column(4,
+    shiny::fluidRow(class = "mb-3", shiny::column(4,
       racafeModulos::cajaValor_ui(ns("sacos"), icono = "boxes-stacked", texto = "Sacos", mostrar_boton = FALSE))),
     racafeForms::racafePanel("Registros", racafeModulos::TablaReactable2UI(ns("tabla"))),
     shiny::uiOutput(ns("indicadores")),
@@ -27,7 +27,7 @@
         racafeForms::racafeFormRow(
           racafeForms::racafeInputText("nombre", "Nombre", value = "Solicitud de prueba",
                                        required = TRUE, ns = ns),
-          racafeForms::racafeInputNumeric("importe", "Importe", value = 1234.56, format = "number",
+          racafeForms::racafeInputNumeric("valor", "Valor", value = 1234.56, format = "number",
                                           required = TRUE, ns = ns)),
         racafeForms::racafeFormFooter(
           racafeForms::racafeButton("consultar", "Consultar", ns = ns),
@@ -55,17 +55,17 @@
         valor = reactable::colDef(format = reactable::colFormat(separators = TRUE, digits = 2, locales = "en-US"))))
     validation <- racafeForms::racafeFormValidation(input, form = .demo_ui(id, ns = session$ns), session = session)
     racafeForms::racafeDownloadHandler("exportar", validation, "demostracion.csv", function(file, values) {
-      utils::write.csv(data.frame(nombre = values$nombre, importe = values$importe), file, row.names = FALSE)
+      utils::write.csv(data.frame(nombre = values$nombre, valor = values$valor), file, row.names = FALSE)
     }, session = session)
     loader <- racafeShiny::racafeLoader(session, type = "guardar", text = "Guardando información…", id = "panel")
     # Los datos de cálculo permanecen numéricos; el formato se aplica solo en outputs.
     datos <- shiny::reactive({
-      shiny::req(is.numeric(input$importe), length(input$importe) == 1L, is.finite(input$importe))
-      list(nombre = input$nombre, importe = input$importe, actualizacion = actualizacion())
+      shiny::req(is.numeric(input$valor), length(input$valor) == 1L, is.finite(input$valor))
+      list(nombre = input$nombre, valor = input$valor, actualizacion = actualizacion())
     })
     output$indicadores <- shiny::renderUI({
       racafeForms::racafeMetricGrid(
-        racafeForms::racafeMetric(racafeShiny::ObtenerFormato("numero")(datos()$importe), "Importe"),
+        racafeForms::racafeMetric(racafeShiny::ObtenerFormato("numero")(datos()$valor), "Valor"),
         racafeForms::racafeMetric(as.character(guardados()), "Guardados en esta sesión"),
         racafeForms::racafeMetric(as.character(actualizacion()), "Actualizaciones"))
     })
@@ -78,7 +78,7 @@
     }, striped = TRUE, bordered = FALSE)
     shiny::observeEvent(input$consultar, {
       if (!validation$validate()) return()
-      valor <- datos()$importe * 2
+      valor <- datos()$valor * 2
       resultado(paste("Resultado:", racafeShiny::ObtenerFormato("numero")(valor)))
       racafeForms::racafeNotify(session, "Consulta terminada", "Los valores reactivos siguen siendo numéricos.",
                                 type = "success")

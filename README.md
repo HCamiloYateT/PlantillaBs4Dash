@@ -179,7 +179,7 @@ Los resultados usan `racafeForms::racafeNotify()` y permanecen visibles al cerra
 ## Usuario y grupos
 
 `session$user` se presenta en `output$user`. `session$groups` (plural) se limpia,
-convierte a mayúsculas, elimina vacíos/NA y muestra un badge por grupo único en `output$groups`.
+convierte a mayúsculas, elimina vacíos/NA y muestra cada grupo único en `output$groups`.
 Sin identidad/grupos se muestran HCYATE y ANALÍTICA. Es información visual, no autorización:
 los permisos de operaciones deben implementarse aparte en el servidor de cada proyecto.
 
