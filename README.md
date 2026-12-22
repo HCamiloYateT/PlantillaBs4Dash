@@ -145,8 +145,8 @@ utils/descargar_plantilla.R
 
 - `misc/parametros.R`: título (`tit_app`), enlace del logo (`url_portal`) y badge (`badge_estado`). Se admiten prototipo,
   pruebas, staging, produccion, demo, mantenimiento y ninguno.
-- `misc/ui/header.R` y `footer.R`: identidad y disposición. `.logo_url` apunta al logo
-  publicado por racafeSharedAssets; puede sustituirlo por una imagen local en `www/`.
+- `misc/ui/header.R` y `footer.R`: identidad y disposición. `.logo_url` (`logo2.png`) es el logo del título y el footer
+  usa `logo.png`, ambos publicados por racafeSharedAssets; puede sustituirlo por una imagen local en `www/`.
 - `misc/ui/body.R`: contenido de la página y registro declarativo de loaders.
 - `misc/modules/`: funciones `moduleUI`/`moduleServer`; use `NS(id)` y IDs locales.
   `racafeCore::load_modules()` conserva la carga modular y detecta scripts fallidos.
@@ -179,7 +179,7 @@ Los resultados usan `racafeForms::racafeNotify()` y permanecen visibles al cerra
 ## Usuario y grupos
 
 `session$user` se presenta en `output$user`. `session$groups` (plural) se limpia,
-convierte a mayúsculas, elimina vacíos/NA y muestra cada grupo único en `output$groups`.
+convierte a mayúsculas, elimina vacíos/NA y muestra un badge por grupo único en `output$groups`.
 Sin identidad/grupos se muestran HCYATE y ANALÍTICA. Es información visual, no autorización:
 los permisos de operaciones deben implementarse aparte en el servidor de cada proyecto.
 
