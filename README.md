@@ -131,7 +131,6 @@ APP/                         APP_SINGLE/
       body.R                       body.R
       footer.R                     footer.R
       preloader.R                  preloader.R
-      template.css                 template.css
       sidebar.R
       controlbar.R
 utils/descargar_plantilla.R

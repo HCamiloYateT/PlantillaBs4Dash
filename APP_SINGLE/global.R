@@ -145,6 +145,7 @@ if (file.exists("data/data.RData")) {
   shiny::tags$span(hidden = NA, `data-rf-interactions` = "true"),
   racafeForms::racafeFormsDependencies(),
   shiny::includeCSS(paste0(.url_compartido, "/Styles/style.css")),
+  shiny::includeCSS(paste0(.url_compartido, "/Styles/plantilla.css")),
   lapply(c("clipboard.js", "forms.js", "interactions.js"), function(archivo) {
     shiny::includeScript(paste0(.url_compartido, "/Scripts/", archivo))
   })
