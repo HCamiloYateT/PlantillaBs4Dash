@@ -2,7 +2,10 @@
 .template-user #groups {display:inline-flex;align-items:center;gap:8px;}
 .template-user-identidad {color:#999;font-size:75%;font-weight:600;}
 .template-user-separador {color:#ddd;font-size:.85rem;}
-.template-user .rf-btn {min-width:42px;}
+/* Los botones de la izquierda igualan a los menús de la derecha; racafeForms declara sus estilos con !important. */
+.template-user .rf-btn {width:48px;min-height:40px!important;padding:0!important;font-size:.92rem!important;
+ border:0!important;color:#202428!important;}
+.template-user .rf-btn:hover {color:var(--color-red-primary,#DA291C)!important;}
 .main-header .navbar-right > li > .nav-link {justify-content:center;min-width:48px;min-height:40px;padding:0;
  color:#202428;}
 .main-header .navbar-right > li > .nav-link:hover {color:var(--color-red-primary,#DA291C);}
