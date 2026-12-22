@@ -17,23 +17,25 @@ Capturas móviles: [Dashboard](docs/dashboard-mobile.png) · [Single Page](docs/
 
 ## Dependencias e instalación
 
-R >= 4.1.0, Git para las descargas, `shiny`, `bs4Dash`, `stringr`, `later`, y los paquetes
-corporativos `racafeCore`, `racafeShiny >= 1.2.0` y `racafeForms >= 0.5.0`.
+R >= 4.1.0, Git para las descargas, `shiny`, `bs4Dash`, `reactable`, `stringr`, `later`, y los paquetes
+corporativos `racafeCore`, `racafeShiny >= 1.5.0`, `racafeForms >= 0.8.0` y `racafeModulos`, que fija esas
+versiones mínimas y requiere el paquete privado `racafe`.
 Las dependencias transitivas, incluido waiter, se instalan mediante los paquetes corporativos.
 Ya no se cargan racafeBD, racafeDrive, racafeForecast o tidyverse completo: estas demos no los utilizan.
 
 ```r
 if (!requireNamespace("remotes", quietly = TRUE)) install.packages("remotes")
-install.packages(c("shiny", "bs4Dash", "stringr", "later"))
+install.packages(c("shiny", "bs4Dash", "reactable", "stringr", "later"))
 repo <- "HCamiloYateT/Libreria-Racafe"
 remotes::install_github(repo, subdir = "racafeCore", dependencies = NA, upgrade = "never")
 remotes::install_github(repo, subdir = "racafeGraph", dependencies = NA, upgrade = "never")
 remotes::install_github(repo, subdir = "racafeShiny", dependencies = NA, upgrade = "never")
 remotes::install_github(repo, subdir = "racafeForms", dependencies = NA, upgrade = "never")
+remotes::install_github("HCamiloYateT/racafe", dependencies = NA, upgrade = "never")
+remotes::install_github("HCamiloYateT/racafeModulos", dependencies = NA, upgrade = "never")
 ```
 
-Si la versión 1.2.0 todavía está pendiente de integrar en main, instale racafeShiny con
-`ref = "codex/shiny-loader-operations"`. Reinicie R y la app después de actualizar.
+Reinicie R y la app después de actualizar.
 Autentique el acceso a repositorios privados fuera del código; no guarde tokens en el proyecto.
 
 La copia local de recursos públicos de Compartido 1.2.4 (revisión `7dc5f85`) está dentro de cada app,
@@ -148,7 +150,8 @@ utils/descargar_plantilla.R
 - `misc/ui/body.R`: contenido de la página y registro declarativo de loaders.
 - `misc/modules/`: funciones `moduleUI`/`moduleServer`; use `NS(id)` y IDs locales.
   `racafeCore::load_modules()` conserva la carga modular y detecta scripts fallidos.
-  El módulo `demo.R` muestra la estructura y las llamadas a componentes públicos.
+  El módulo `demo.R` muestra el estándar: KPI, tabla y formulario con componentes públicos y datos en memoria.
+  En `APP`, un solo reactivo filtrado por el controlbar alimenta el KPI, la tabla y la descarga.
 - `APP/misc/ui/sidebar.R`: añada entradas con un `tabName` igual al de su `bs4TabItem`.
   `APP_SINGLE` no requiere sidebar ni pestañas.
 - `APP/misc/ui/controlbar.R`: pestañas Filtros y Acciones. Los filtros se aplican solo al pulsar su botón.

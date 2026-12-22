@@ -28,6 +28,9 @@
 ## Interfaz y servidor ----
 .demo_ui <- function(id, ns = shiny::NS(id)) {
   shiny::tagList(
+    shiny::fluidRow(shiny::column(4,
+      racafeModulos::cajaValor_ui(ns("sacos"), icono = "boxes-stacked", texto = "Sacos", mostrar_boton = FALSE))),
+    racafeForms::racafePanel("Registros", racafeModulos::TablaReactable2UI(ns("tabla"))),
     shiny::uiOutput(ns("indicadores")),
     racafeForms::racafePanel("Información general",
       racafeForms::racafeInfoGrid(
@@ -65,6 +68,14 @@
       racafeForms::racafeResetForm(session, "filtros")
       racafeForms::racafeNotify(session, "Filtros restablecidos", "Pulse «Aplicar filtros» para actualizar los datos.")
     })
+    # Estándar de KPI y tabla: ambos consumen el mismo reactivo.
+    racafeModulos::cajaValor_server("sacos", shiny::reactive(sum(registros()$sacos)), formato = "coma")
+    # El formato en-US fija coma de miles y punto decimal; el predeterminado del módulo es es-CO.
+    racafeModulos::TablaReactable2("tabla", data = registros, modo_seleccion = "ninguno", mostrar_nota = FALSE,
+      col_labels = c(origen = "Origen", producto = "Producto", sacos = "Sacos", valor = "Valor"),
+      col_specs = list(
+        sacos = reactable::colDef(format = reactable::colFormat(separators = TRUE, digits = 0, locales = "en-US")),
+        valor = reactable::colDef(format = reactable::colFormat(separators = TRUE, digits = 2, locales = "en-US"))))
     validation <- racafeForms::racafeFormValidation(input, form = .demo_ui(id, ns = session$ns), session = session)
     racafeForms::racafeDownloadHandler("exportar", validation, "demostracion.csv", function(file, values) {
       utils::write.csv(data.frame(nombre = values$nombre, importe = values$importe), file, row.names = FALSE)

@@ -12,7 +12,7 @@ no confirme bibliotecas locales, credenciales, sesiones ni datos privados.
 ## Cambios
 
 - Respete R/Shiny modular, namespaces explícitos y líneas de hasta 120 caracteres.
-- Use componentes públicos de racafeShiny/racafeForms; no copie loaders, bindings,
+- Use componentes públicos de racafeShiny/racafeForms/racafeModulos; no copie loaders, bindings,
   notificaciones ni formateadores numéricos del paquete dentro de las apps.
 - Registre únicamente triggers con acción de servidor. Cierre loaders explícitos ante
   éxito y error; la animación no convierte procesos síncronos en tareas paralelas.
