@@ -7,4 +7,5 @@ app_badge <- function(estado = badge_estado) {
   shiny::tags$span(class = paste("app-badge", paste0("app-badge--", key)), .badge_catalog[[key]])
 }
 footer <- bs4Dash::bs4DashFooter(left = app_badge(),
-  right = shiny::tags$img(src = .logo_url, alt = "Racafé", height = "30"), fixed = TRUE)
+  right = shiny::tags$img(src = paste0(attr(.assets, "image_url"), "/logo.png"), alt = "Racafé",
+                           height = "40"), fixed = TRUE)
