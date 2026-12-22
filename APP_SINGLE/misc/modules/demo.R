@@ -1,6 +1,22 @@
 # Módulo de demostración sin servicios externos ----
+## Datos en memoria ----
+.demo_datos <- data.frame(
+  origen = c("Huila", "Huila", "Nariño", "Nariño", "Cauca", "Cauca", "Tolima", "Tolima"),
+  producto = c("Excelso", "Supremo", "Excelso", "Supremo", "Excelso", "Supremo", "Excelso", "Supremo"),
+  sacos = c(1250, 840, 960, 410, 1530, 275, 690, 320),
+  valor = c(412500.5, 294000, 326400.75, 147600, 504900, 99000.25, 220800, 112000)
+)
+.demo_avisos <- data.frame(
+  id = c("corte", "guia"), label = c("Corte de información disponible", "Guía de la plantilla"),
+  detalle = c("Los datos de demostración se cargaron en memoria.",
+              "Reemplace este menú por los avisos del proyecto.")
+)
+## Interfaz y servidor ----
 .demo_ui <- function(id, ns = shiny::NS(id)) {
   shiny::tagList(
+    shiny::fluidRow(shiny::column(4,
+      racafeModulos::cajaValor_ui(ns("sacos"), icono = "boxes-stacked", texto = "Sacos", mostrar_boton = FALSE))),
+    racafeForms::racafePanel("Registros", racafeModulos::TablaReactable2UI(ns("tabla"))),
     shiny::uiOutput(ns("indicadores")),
     racafeForms::racafePanel("Información general",
       racafeForms::racafeInfoGrid(
@@ -27,6 +43,16 @@
   shiny::moduleServer(id, function(input, output, session) {
     resultado <- shiny::reactiveVal("Sin operaciones")
     guardados <- shiny::reactiveVal(0L)
+    # Registros vigentes: sin controlbar no hay filtros.
+    registros <- shiny::reactive(.demo_datos)
+    # Estándar de KPI y tabla: ambos consumen el mismo reactivo.
+    racafeModulos::cajaValor_server("sacos", shiny::reactive(sum(registros()$sacos)), formato = "coma")
+    # El formato en-US fija coma de miles y punto decimal; el predeterminado del módulo es es-CO.
+    racafeModulos::TablaReactable2("tabla", data = registros, modo_seleccion = "ninguno", mostrar_nota = FALSE,
+      col_labels = c(origen = "Origen", producto = "Producto", sacos = "Sacos", valor = "Valor"),
+      col_specs = list(
+        sacos = reactable::colDef(format = reactable::colFormat(separators = TRUE, digits = 0, locales = "en-US")),
+        valor = reactable::colDef(format = reactable::colFormat(separators = TRUE, digits = 2, locales = "en-US"))))
     validation <- racafeForms::racafeFormValidation(input, form = .demo_ui(id, ns = session$ns), session = session)
     racafeForms::racafeDownloadHandler("exportar", validation, "demostracion.csv", function(file, values) {
       utils::write.csv(data.frame(nombre = values$nombre, importe = values$importe), file, row.names = FALSE)
@@ -83,5 +109,6 @@
     }
     shiny::observeEvent(input$guardar, schedule_save())
     shiny::observeEvent(input$fallar, schedule_save(fail = TRUE))
+    registros
   })
 }

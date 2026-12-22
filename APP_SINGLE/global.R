@@ -107,11 +107,12 @@ options(
 )
 
 # Dependencias de la plantilla ----
-.required <- c("shiny", "bs4Dash", "racafeCore", "racafeShiny", "racafeForms", "stringr", "later")
+.required <- c("shiny", "bs4Dash", "racafeCore", "racafeShiny", "racafeForms", "racafeModulos", "reactable",
+               "stringr", "later")
 .missing <- .required[!vapply(.required, requireNamespace, logical(1), quietly = TRUE)]
 if (length(.missing)) stop("Instale las dependencias: ", paste(.missing, collapse = ", "), call. = FALSE)
-if (utils::packageVersion("racafeShiny") < "1.2.0") stop("Actualice racafeShiny a >= 1.2.0.", call. = FALSE)
-if (utils::packageVersion("racafeForms") < "0.5.0") stop("Actualice racafeForms a >= 0.5.0.", call. = FALSE)
+if (utils::packageVersion("racafeShiny") < "1.5.0") stop("Actualice racafeShiny a >= 1.5.0.", call. = FALSE)
+if (utils::packageVersion("racafeForms") < "0.8.0") stop("Actualice racafeForms a >= 0.8.0.", call. = FALSE)
 
 # Comprobación de capacidades: no requiere publicar una versión para probar este borrador.
 .form_api <- c("racafeFormValidation", "racafeDownloadHandler", "racafeFormsGallery", "racafeUpdateEnabled")
@@ -138,7 +139,7 @@ if (file.exists("data/data.RData")) {
 
 
 # Recursos corporativos locales, cargados una sola vez ----
-.assets <- racafeForms::racafeSharedAssets(path = file.path("www", "compartido"), version = "1.1.0",
+.assets <- racafeForms::racafeSharedAssets(path = file.path("www", "compartido"), version = "1.2.4",
                                            prefix = "racafe-single")
 .logo_url <- paste0(attr(.assets, "image_url"), "/logo2.png")
 
