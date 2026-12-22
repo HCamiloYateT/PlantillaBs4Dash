@@ -7,10 +7,10 @@ function(input, output, session) {
     stringr::str_to_upper(trimws(as.character(user[[1]])))
   })
   grupos <- shiny::reactive(.template_groups(session$groups))
-  # Identidad del encabezado: un badge para el usuario y uno por cada grupo ----
-  output$user <- shiny::renderUI(shiny::tags$span(class = "badge badge-secondary", usuario()))
+  # Identidad del encabezado: usuario y grupos como texto discreto ----
+  output$user <- shiny::renderUI(shiny::tags$span(class = "template-user-identidad", usuario()))
   output$groups <- shiny::renderUI(lapply(grupos(), function(grupo) {
-    shiny::tags$span(class = "badge badge-light text-dark", grupo)
+    shiny::tags$span(class = "template-user-identidad", grupo)
   }))
   output$ultima_actualizacion <- shiny::renderText(paste("Actualizaciones de esta sesión:", actualizacion()))
   shiny::observeEvent(input$BTN_Actualizar, {
