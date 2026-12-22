@@ -138,10 +138,18 @@ if (file.exists("data/data.RData")) {
 }
 
 
-# Recursos corporativos locales, cargados una sola vez ----
-.assets <- racafeForms::racafeSharedAssets(path = file.path("www", "compartido"), version = "1.2.4",
-                                           prefix = "racafe-dashboard")
-.logo_url <- paste0(attr(.assets, "image_url"), "/logo2.png")
+# Recursos corporativos: estilos, scripts e imágenes se leen de Compartido (main) al arrancar ----
+.url_compartido <- "https://raw.githubusercontent.com/HCamiloYateT/Compartido/refs/heads/main"
+.recursos_compartidos <- shiny::tagList(
+  # Activa interactions.js: tooltips, también con el nombre de cada opción del sidebar colapsado.
+  shiny::tags$span(hidden = NA, `data-rf-interactions` = "true"),
+  racafeForms::racafeFormsDependencies(),
+  shiny::includeCSS(paste0(.url_compartido, "/Styles/style.css")),
+  shiny::includeCSS(paste0(.url_compartido, "/Styles/plantilla.css")),
+  lapply(c("clipboard.js", "forms.js", "interactions.js"), function(archivo) {
+    shiny::includeScript(paste0(.url_compartido, "/Scripts/", archivo))
+  })
+)
 
 # Extensiones y módulos; falla de forma explícita si un script no carga ----
 .modules <- racafeCore::load_modules(verbose = verbose, progress = FALSE)

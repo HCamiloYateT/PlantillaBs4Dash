@@ -7,7 +7,7 @@ Dos aplicaciones bs4Dash independientes con identidad visual Racafé y datos loc
 | Dashboard | `APP` | Sidebar con Inicio y grupos, y controlbar con filtros y acciones |
 | Single Page | `APP_SINGLE` | Página única, sin sidebar, botón lateral ni espacio reservado |
 
-Ambas incluyen navbar con usuario/grupos, acciones compactas y menú de avisos, footer con badge de entorno, logo local, preloaders/loaders de racafeShiny y avisos de racafeForms.
+Ambas incluyen navbar con usuario/grupos, acciones compactas y menú de avisos, footer con badge de entorno y logo, preloaders/loaders de racafeShiny y avisos de racafeForms.
 El formulario hace cálculos y guardados solo en memoria; no usa APIs, bases de datos ni correos.
 
 ![Dashboard](docs/dashboard-desktop.png)
@@ -38,12 +38,10 @@ remotes::install_github("HCamiloYateT/racafeModulos", dependencies = NA, upgrade
 Reinicie R y la app después de actualizar.
 Autentique el acceso a repositorios privados fuera del código; no guarde tokens en el proyecto.
 
-La copia local de recursos públicos de Compartido 1.2.4 (revisión `7dc5f85`) está dentro de cada app,
-en `www/compartido`, para que cada descarga sea independiente. Se carga mediante
-`racafeForms::racafeSharedAssets()` una sola vez, sin descargar CSS, imágenes ni scripts al arrancar.
+Los estilos, scripts y logos se leen de `HCamiloYateT/Compartido`, rama `main`, al arrancar cada app; no hay
+carpeta `www/` ni copias locales. El servidor necesita acceso HTTPS a `raw.githubusercontent.com` para iniciar,
+y el navegador, para mostrar los logos. Reinicie la app para tomar cambios de Compartido.
 El logo de los loaders procede del paquete racafeShiny. No se reimplementan esos componentes.
-Para actualizar Compartido, sustituya la copia completa de recursos de cada plantilla desde
-una misma revisión y conserve su manifiesto `ASSETS_VERSION`; no mezcle versiones.
 
 ## Descargar una plantilla
 
@@ -112,7 +110,7 @@ shiny::runApp("APP")
 shiny::runApp("APP_SINGLE")
 ```
 
-Cada app contiene su propio global, UI, servidor, módulos y recursos; ninguna referencia
+Cada app contiene su propio global, UI, servidor y módulos; ninguna referencia
 a la otra carpeta. Si abrió directamente la carpeta de una app, ejecute `shiny::runApp(".")`.
 
 ## Estructura
@@ -135,9 +133,6 @@ APP/                         APP_SINGLE/
       preloader.R                  preloader.R
       sidebar.R
       controlbar.R
-  www/                         www/
-    template.css                 template.css
-    compartido/                  compartido/
 utils/descargar_plantilla.R
 ```
 
@@ -145,8 +140,8 @@ utils/descargar_plantilla.R
 
 - `misc/parametros.R`: título (`tit_app`), enlace del logo (`url_portal`) y badge (`badge_estado`). Se admiten prototipo,
   pruebas, staging, produccion, demo, mantenimiento y ninguno.
-- `misc/ui/header.R` y `footer.R`: identidad y disposición. `.logo_url` (`logo2.png`) es el logo del título y el footer
-  usa `logo.png`, ambos publicados por racafeSharedAssets; puede sustituirlo por una imagen local en `www/`.
+- `misc/ui/header.R` y `footer.R`: identidad y disposición. el título usa `logo2.png` y el footer
+  `logo.png`, ambos desde `.url_compartido`.
 - `misc/ui/body.R`: contenido de la página y registro declarativo de loaders.
 - `misc/modules/`: funciones `moduleUI`/`moduleServer`; use `NS(id)` y IDs locales.
   `racafeCore::load_modules()` conserva la carga modular y detecta scripts fallidos.
@@ -215,8 +210,7 @@ si encuentra una copia anterior que todavía no exporta esas funciones.
 
 La demo completa de fecha-hora, condiciones, grupos anidados, campos dinámicos y controlbar
 se distribuye con racafeForms, en `inst/examples/standardized-forms.R`. No se modifica
-CRM Nacional. Los recursos de Compartido 1.2.4 siguen siendo compatibles y no se duplican
-las nuevas reglas CSS en las aplicaciones.
+CRM Nacional.
 
 ## Galería interactiva de racafeForms
 

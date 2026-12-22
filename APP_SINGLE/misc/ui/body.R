@@ -1,9 +1,5 @@
 body <- bs4Dash::bs4DashBody(
-  .assets,
-  shiny::includeCSS("www/template.css"),
-  # Interacciones de Compartido: tooltips, también con el nombre de cada opción del sidebar colapsado.
-  shiny::tags$span(hidden = NA, `data-rf-interactions` = "true"),
-  shiny::includeScript("www/compartido/Scripts/interactions.js"),
+  .recursos_compartidos,
   racafeShiny::racafeLoaderUI(startup = FALSE, busy = TRUE,
     triggers = c(actualizar = "BTN_Actualizar", consultar = "demo-consultar",
                  guardar = "demo-guardar", validar = "demo-fallar")),

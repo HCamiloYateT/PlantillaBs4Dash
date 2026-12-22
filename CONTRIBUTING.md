@@ -1,7 +1,7 @@
 # Contribuir a PlantillaBs4Dash
 
 Trabaje en una rama desde main. Mantenga `APP` y `APP_SINGLE` ejecutables e independientes:
-cada una debe incluir los recursos y módulos que necesita, sin rutas hacia su hermana.
+cada una debe incluir los módulos que necesita, sin rutas hacia su hermana.
 
 ## Preparar el entorno
 
@@ -19,8 +19,7 @@ no confirme bibliotecas locales, credenciales, sesiones ni datos privados.
 - Mantenga `output$user`, `output$groups`, `BTN_Actualizar` y la carga `load_modules()`.
 - `session$groups` sirve para presentación. No lo utilice como autorización implícita.
 - Formatee solo los outputs: coma de miles y punto decimal; preserve tipos numéricos.
-- Si actualiza Compartido, copie la misma revisión de sus recursos públicos en ambas
-  aplicaciones, conservando ASSETS_VERSION. No cambie sus componentes internos aquí.
+- Consuma estilos, scripts e imágenes desde `.url_compartido`; no cree `www/` ni copie recursos de Compartido.
 - Conserve `.gitkeep` de los módulos. Añada nuevas funciones de módulo sin ejecutarlas
   globalmente ni registrar observers repetidos dentro de otros observers.
 
