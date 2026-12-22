@@ -1,7 +1,8 @@
 # Encabezado: identidad y acciones a la izquierda, menús a la derecha ----
 header <- bs4Dash::bs4DashNavbar(status = "white", border = FALSE,
   controlbarIcon = shiny::icon("gears"),
-  title = bs4Dash::dashboardBrand(title = tit_app, href = url_portal, image = .logo_url),
+  title = bs4Dash::dashboardBrand(title = tit_app, href = url_portal,
+                                  image = paste0(.url_compartido, "/img/logo2.png")),
   leftUi = shiny::tags$li(class = "dropdown template-user",
     shiny::uiOutput("user", inline = TRUE),
     shiny::tags$span(class = "template-user-separador", `aria-hidden` = "true", "|"),
