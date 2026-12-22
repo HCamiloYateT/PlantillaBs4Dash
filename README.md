@@ -4,11 +4,10 @@ Dos aplicaciones bs4Dash independientes con identidad visual Racafé y datos loc
 
 | Plantilla | Carpeta | Uso |
 | --- | --- | --- |
-| Dashboard | `APP` | Sidebar, navegación Importaciones/Histórico y controlbar |
+| Dashboard | `APP` | Sidebar con Inicio y grupos, y controlbar con filtros y acciones |
 | Single Page | `APP_SINGLE` | Página única, sin sidebar, botón lateral ni espacio reservado |
 
-Ambas incluyen navbar con usuario/grupos, actualización funcional, badge de entorno,
-footer, logo local, preloaders/loaders de racafeShiny y avisos de racafeForms.
+Ambas incluyen navbar con usuario/grupos, acciones compactas y menú de avisos, footer con badge de entorno, logo local, preloaders/loaders de racafeShiny y avisos de racafeForms.
 El formulario hace cálculos y guardados solo en memoria; no usa APIs, bases de datos ni correos.
 
 ![Dashboard](docs/dashboard-desktop.png)
@@ -142,7 +141,7 @@ utils/descargar_plantilla.R
 
 ## Personalización y módulos
 
-- `misc/parametros.R`: título (`tit_app`) y badge (`badge_estado`). Se admiten prototipo,
+- `misc/parametros.R`: título (`tit_app`), enlace del logo (`url_portal`) y badge (`badge_estado`). Se admiten prototipo,
   pruebas, staging, produccion, demo, mantenimiento y ninguno.
 - `misc/ui/header.R` y `footer.R`: identidad y disposición. `.logo_url` apunta al logo
   publicado por racafeSharedAssets; puede sustituirlo por una imagen local en `www/`.
@@ -152,6 +151,7 @@ utils/descargar_plantilla.R
   El módulo `demo.R` muestra la estructura y las llamadas a componentes públicos.
 - `APP/misc/ui/sidebar.R`: añada entradas con un `tabName` igual al de su `bs4TabItem`.
   `APP_SINGLE` no requiere sidebar ni pestañas.
+- `APP/misc/ui/controlbar.R`: pestañas Filtros y Acciones. Los filtros se aplican solo al pulsar su botón.
 
 En `server.R`, invoque el servidor del módulo una sola vez por sesión y añada su UI en
 el body. La carga opcional de `data/data.RData` se conserva. Mantenga los datos de cada sesión en reactivos; no guarde datos de usuarios en global.
@@ -176,7 +176,7 @@ Los resultados usan `racafeForms::racafeNotify()` y permanecen visibles al cerra
 ## Usuario y grupos
 
 `session$user` se presenta en `output$user`. `session$groups` (plural) se limpia,
-convierte a mayúsculas, elimina vacíos/NA y une grupos únicos con ` · ` en `output$group`.
+convierte a mayúsculas, elimina vacíos/NA y muestra un badge por grupo único en `output$groups`.
 Sin identidad/grupos se muestran HCYATE y ANALÍTICA. Es información visual, no autorización:
 los permisos de operaciones deben implementarse aparte en el servidor de cada proyecto.
 

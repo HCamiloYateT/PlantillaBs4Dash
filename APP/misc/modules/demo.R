@@ -1,4 +1,31 @@
 # Módulo de demostración sin servicios externos ----
+## Datos en memoria ----
+.demo_datos <- data.frame(
+  origen = c("Huila", "Huila", "Nariño", "Nariño", "Cauca", "Cauca", "Tolima", "Tolima"),
+  producto = c("Excelso", "Supremo", "Excelso", "Supremo", "Excelso", "Supremo", "Excelso", "Supremo"),
+  sacos = c(1250, 840, 960, 410, 1530, 275, 690, 320),
+  valor = c(412500.5, 294000, 326400.75, 147600, 504900, 99000.25, 220800, 112000)
+)
+.demo_avisos <- data.frame(
+  id = c("corte", "guia"), label = c("Corte de información disponible", "Guía de la plantilla"),
+  detalle = c("Los datos de demostración se cargaron en memoria.",
+              "Reemplace este menú por los avisos del proyecto.")
+)
+## Filtros y acciones del controlbar; comparten namespace con el módulo ----
+.demo_filtros_ui <- function(id, ns = shiny::NS(id)) {
+  racafeForms::racafeForm(id = "filtros", ns = ns, size = "compact", variant = "plain",
+    racafeForms::racafeInputSelect("filtro_origen", "Origen", unique(.demo_datos$origen), multiple = TRUE,
+                                   empty_label = "Todos", ns = ns),
+    racafeForms::racafeInputSelect("filtro_producto", "Producto", unique(.demo_datos$producto), multiple = TRUE,
+                                   empty_label = "Todos", ns = ns),
+    racafeForms::racafeFormFooter(
+      racafeForms::racafeButton("aplicar_filtros", "Aplicar filtros", icon = "check", ns = ns)))
+}
+.demo_acciones_ui <- function(id, ns = shiny::NS(id)) {
+  racafeForms::racafeButton("restablecer_filtros", "Restablecer filtros", icon = "rotate-left",
+                            variant = "secondary", ns = ns)
+}
+## Interfaz y servidor ----
 .demo_ui <- function(id, ns = shiny::NS(id)) {
   shiny::tagList(
     shiny::uiOutput(ns("indicadores")),
@@ -27,6 +54,17 @@
   shiny::moduleServer(id, function(input, output, session) {
     resultado <- shiny::reactiveVal("Sin operaciones")
     guardados <- shiny::reactiveVal(0L)
+    # Registros vigentes: solo cambian al aplicar los filtros; sin selección se incluyen todos.
+    registros <- shiny::bindEvent(shiny::reactive({
+      filas <- .demo_datos
+      if (length(input$filtro_origen)) filas <- filas[filas$origen %in% input$filtro_origen, ]
+      if (length(input$filtro_producto)) filas <- filas[filas$producto %in% input$filtro_producto, ]
+      filas
+    }), input$aplicar_filtros, ignoreNULL = FALSE)
+    shiny::observeEvent(input$restablecer_filtros, {
+      racafeForms::racafeResetForm(session, "filtros")
+      racafeForms::racafeNotify(session, "Filtros restablecidos", "Pulse «Aplicar filtros» para actualizar los datos.")
+    })
     validation <- racafeForms::racafeFormValidation(input, form = .demo_ui(id, ns = session$ns), session = session)
     racafeForms::racafeDownloadHandler("exportar", validation, "demostracion.csv", function(file, values) {
       utils::write.csv(data.frame(nombre = values$nombre, importe = values$importe), file, row.names = FALSE)
@@ -83,5 +121,6 @@
     }
     shiny::observeEvent(input$guardar, schedule_save())
     shiny::observeEvent(input$fallar, schedule_save(fail = TRUE))
+    registros
   })
 }

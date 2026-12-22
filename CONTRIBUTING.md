@@ -16,7 +16,7 @@ no confirme bibliotecas locales, credenciales, sesiones ni datos privados.
   notificaciones ni formateadores numéricos del paquete dentro de las apps.
 - Registre únicamente triggers con acción de servidor. Cierre loaders explícitos ante
   éxito y error; la animación no convierte procesos síncronos en tareas paralelas.
-- Mantenga `output$user`, `output$group`, `BTN_Actualizar` y la carga `load_modules()`.
+- Mantenga `output$user`, `output$groups`, `BTN_Actualizar` y la carga `load_modules()`.
 - `session$groups` sirve para presentación. No lo utilice como autorización implícita.
 - Formatee solo los outputs: coma de miles y punto decimal; preserve tipos numéricos.
 - Si actualiza Compartido, copie la misma revisión de sus recursos públicos en ambas

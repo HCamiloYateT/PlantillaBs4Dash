@@ -4,5 +4,5 @@
   groups <- trimws(as.character(groups))
   groups <- groups[!is.na(groups) & nzchar(groups)]
   if (!length(groups)) return("ANALÍTICA")
-  paste(unique(stringr::str_to_upper(groups)), collapse = " · ")
+  unique(stringr::str_to_upper(groups))
 }
