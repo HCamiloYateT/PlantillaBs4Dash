@@ -37,8 +37,8 @@ Si la versión 1.2.0 todavía está pendiente de integrar en main, instale racaf
 `ref = "codex/shiny-loader-operations"`. Reinicie R y la app después de actualizar.
 Autentique el acceso a repositorios privados fuera del código; no guarde tokens en el proyecto.
 
-La copia local de recursos públicos de Compartido 1.1.0 está dentro de cada app, en
-`www/compartido`, para que cada descarga sea independiente. Se carga mediante
+La copia local de recursos públicos de Compartido 1.2.4 (revisión `7dc5f85`) está dentro de cada app,
+en `www/compartido`, para que cada descarga sea independiente. Se carga mediante
 `racafeForms::racafeSharedAssets()` una sola vez, sin descargar CSS, imágenes ni scripts al arrancar.
 El logo de los loaders procede del paquete racafeShiny. No se reimplementan esos componentes.
 Para actualizar Compartido, sustituya la copia completa de recursos de cada plantilla desde
@@ -189,22 +189,9 @@ racafeShiny o `format(..., big.mark = ",", decimal.mark = ".")`. La demo verific
 No se modifica `LC_NUMERIC`. Los locales de fechas/mensajes siguen en español; si el sistema
 no dispone de ellos, `format_fecha_es()` muestra fechas en español sin depender del locale.
 
-## Validación y contribuciones
+## Contribuciones
 
-```sh
-Rscript tests/test-templates.R
-```
-
-Inicie ambas apps y ejecute el test de navegador con Playwright instalado según
-`tests/browser/package.json`:
-
-```sh
-DASHBOARD_URL=http://127.0.0.1:3922 SINGLE_URL=http://127.0.0.1:3923 \
-  node tests/browser/test-templates.cjs
-```
-
-El test admite `CHROMIUM_PATH`, `NODE_PATH` y `CI=1`. Genera las capturas de `docs/`.
-Consulte [CONTRIBUTING.md](CONTRIBUTING.md) y el [informe de validación](docs/validacion.md).
+Consulte [CONTRIBUTING.md](CONTRIBUTING.md).
 `.Rprofile` conserva la activación opcional de renv; no hay un lockfile previo que restaurar.
 Si utiliza renv en su proyecto derivado, inicialícelo y genere su propio lockfile con las
 versiones corporativas validadas, sin confirmar bibliotecas locales ni credenciales.
@@ -225,7 +212,7 @@ si encuentra una copia anterior que todavía no exporta esas funciones.
 
 La demo completa de fecha-hora, condiciones, grupos anidados, campos dinámicos y controlbar
 se distribuye con racafeForms, en `inst/examples/standardized-forms.R`. No se modifica
-CRM Nacional. Los recursos de Compartido 1.1.0 siguen siendo compatibles y no se duplican
+CRM Nacional. Los recursos de Compartido 1.2.4 siguen siendo compatibles y no se duplican
 las nuevas reglas CSS en las aplicaciones.
 
 ## Galería interactiva de racafeForms
