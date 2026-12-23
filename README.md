@@ -59,7 +59,7 @@ remotes::install_github("HCamiloYateT/racafeModulos", dependencies = NA, upgrade
 ```
 
 Respete el orden: unos paquetes dependen de otros. Reinicie R al terminar. Si usa `renv`, inicialícelo en el
-proyecto derivado y versione su propio `renv.lock`.
+proyecto derivado y agregue `!renv.lock` a su `.gitignore` para versionarlo.
 
 ## Arquitectura
 
@@ -150,9 +150,15 @@ Tenga en cuenta:
 Los objetos de `data/data.RData` son compartidos por todas las sesiones del proceso: úselos como solo lectura. El
 estado de cada usuario va en `reactive()` o `reactiveVal()` dentro de `server`, nunca en `global.R`.
 
-> [!CAUTION]
-> `.gitignore` no excluye `data/data.RData`, y la app descargada no incluye `.gitignore`. Configúrelo antes del primer
-> commit si los datos no deben quedar en Git.
+### Control de versiones
+
+`.gitignore` ignora todo y admite solo `.R`, `.py`, `.Rmd`, `.qmd` y `_quarto.yml`, además de `README.md`, `LICENSE` y
+el propio `.gitignore`. Los HTML, PDF y demás resultados de los informes no se versionan.
+Quedan fuera `RData`, `rds`, `json`, `csv`, imágenes y credenciales. `DescargarPlantillaBs4Dash()` lo copia en la app.
+
+- Para admitir otro archivo, agregue una excepción, por ejemplo `!consultas/*.sql`.
+- Un archivo que ya está en Git se sigue versionando; retírelo con `git rm --cached archivo`.
+- Ningún `.gitignore` revisa el contenido: no escriba credenciales dentro de los scripts.
 
 ### Números
 
