@@ -206,11 +206,8 @@ APP/
 ├── global.R               Preparación: revisa paquetes y carga datos y estilos
 ├── ui.R                   Une las partes de la pantalla
 ├── server.R               Lógica general: usuario, botones del encabezado y módulos
-├── data/                  Aquí puede poner sus datos (data.RData)
 └── misc/
     ├── parametros.R       ★ Título, enlace del logo y estado de la app
-    ├── values.R           Valores fijos de su proyecto
-    ├── factores.R         Vacío: úselo si necesita definir categorías
     ├── functions.R        Funciones de apoyo, como el texto de los grupos
     ├── modules/
     │   └── demo.R         ★ La demostración. Aquí irán sus propios módulos
@@ -219,13 +216,12 @@ APP/
         ├── sidebar.R      ★ Menú izquierdo
         ├── body.R         ★ Contenido de cada pantalla
         ├── controlbar.R   Panel derecho
-        ├── footer.R       Pie de página
-        └── preloader.R    Animación de carga
+        └── footer.R       Pie de página
 ```
 
 Los archivos con ★ son los que más va a usar. Los demás casi nunca se tocan.
 
-`APP_SINGLE` tiene los mismos archivos, excepto `data/`, `factores.R`, `sidebar.R` y `controlbar.R`.
+`APP_SINGLE` tiene los mismos archivos, excepto `sidebar.R` y `controlbar.R`.
 
 **No tiene que registrar los archivos nuevos.** Todo archivo `.R` que guarde dentro de `misc/` se carga solo al
 abrir la app.
@@ -406,7 +402,6 @@ Lea el **primer** mensaje rojo de la consola y búsquelo aquí:
 | `could not find function ".ventas_ui"` | El nombre está mal escrito o el archivo no está en `misc/` | Compare el nombre letra por letra |
 | `El destino ya existe` | Ya hay una carpeta con ese nombre | Elija otro `destino` o renombre la carpeta anterior |
 | `Git no está instalado` | Falta Git | Instálelo desde <https://git-scm.com> y reinicie RStudio, o use la opción B |
-| `renv no esta inicializado` | Es un aviso, no un error | Ignórelo |
 | Mi cambio no aparece | La app sigue con la versión anterior | Guarde, cierre y abra la app; en el navegador oprima Ctrl+F5 |
 | Una pantalla sale vacía | Los `tabName` no coinciden | Vea el recuadro de la [sección 10](#10-crear-su-primera-pantalla) |
 | No aparecen los logos | El navegador no llega a GitHub | Pida acceso a `raw.githubusercontent.com` |
@@ -514,5 +509,5 @@ primero a una carpeta temporal y solo publica la app cuando la copia está compl
 
 ### Contribuir
 
-Para mejorar la plantilla, lea [CONTRIBUTING.md](CONTRIBUTING.md). El código se distribuye bajo licencia
-[MIT](LICENSE).
+Trabaje en una rama y abra un pull request. Aplique en `APP` y en `APP_SINGLE` todo lo que tengan en común, y pruebe
+las dos antes de integrar. El código se distribuye bajo licencia [MIT](LICENSE).
