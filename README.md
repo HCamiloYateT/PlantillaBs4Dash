@@ -27,7 +27,8 @@ DescargarPlantillaBs4Dash("dashboard", destino = "ruta/existente") # crea APP; u
 shiny::runApp("ruta/existente/APP")
 ```
 
-`DescargarPlantillaBs4Dash()` descarga solo la app elegida y falla si la carpeta de destino ya existe; nunca
+`DescargarPlantillaBs4Dash()` descarga la app elegida con los estándares del equipo (`.gitignore` y `AGENTS.md`, las
+instrucciones para agentes de código) y falla si la carpeta de destino ya existe; nunca
 sobrescribe. Acepta `ref` (rama o etiqueta) y `repo` (otro origen).
 
 Después, edite `misc/parametros.R`:
@@ -154,7 +155,7 @@ estado de cada usuario va en `reactive()` o `reactiveVal()` dentro de `server`, 
 
 `.gitignore` ignora todo y admite solo `.R`, `.py`, `.Rmd`, `.qmd` y `_quarto.yml`, además de `README.md`, `AGENTS.md`,
 `LICENSE` y el propio `.gitignore`. Los HTML, PDF y demás resultados de los informes no se versionan.
-Quedan fuera `RData`, `rds`, `json`, `csv`, imágenes y credenciales. `DescargarPlantillaBs4Dash()` lo copia en la app.
+Quedan fuera `RData`, `rds`, `json`, `csv`, imágenes y credenciales.
 
 - Para admitir otro archivo, agregue una excepción, por ejemplo `!consultas/*.sql`.
 - Un archivo que ya está en Git se sigue versionando; retírelo con `git rm --cached archivo`.

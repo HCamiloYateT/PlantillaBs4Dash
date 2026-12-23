@@ -1,30 +1,31 @@
 # Instrucciones para agentes
 
-Aplican a todo el repositorio. Una instrucción expresa del usuario prevalece sobre este archivo.
+Estándar para las aplicaciones Shiny de Racafé creadas con PlantillaBs4Dash. Aplican a todo el proyecto; una
+instrucción expresa del usuario prevalece sobre este archivo. Las rutas son relativas a la carpeta de la app, la que
+contiene `global.R`.
 
-## Proyecto
-
-Dos apps Shiny independientes sobre bs4Dash y los paquetes corporativos Racafé, con datos de demostración en memoria.
-El [README](README.md) explica la arquitectura, los patrones y el despliegue; consultar solo la sección pertinente.
+## Estructura estándar
 
 | Necesidad | Punto de entrada |
 | --- | --- |
-| Título, estado o enlace del portal | `*/misc/parametros.R` |
-| Encabezado, contenido o pie | `*/misc/ui/header.R`, `body.R`, `footer.R` |
-| Menú o filtros laterales | `APP/misc/ui/sidebar.R`, `controlbar.R` |
-| Lógica general y servidores de módulos | `*/server.R` |
-| Módulo de referencia | `*/misc/modules/demo.R` |
-| Dependencias, opciones y carga de datos | `*/global.R` |
-| Estilos, scripts y logos | Repositorio `HCamiloYateT/Compartido`, no este |
-| Descarga de plantillas | `utils/descargar_plantilla.R` |
+| Título, estado o enlace del portal | `misc/parametros.R` |
+| Encabezado, contenido o pie | `misc/ui/header.R`, `body.R`, `footer.R` |
+| Menú o filtros laterales, si la app los tiene | `misc/ui/sidebar.R`, `controlbar.R` |
+| Lógica general y servidores de módulos | `server.R` |
+| Módulos del proyecto | `misc/modules/` |
+| Dependencias, opciones y carga de datos | `global.R` |
+| Estilos, scripts y logos | Repositorio `HCamiloYateT/Compartido`, no la app |
+
+Si el proyecto difiere de esta estructura, respetar la existente y no reorganizarla sin solicitud.
 
 ### Invariantes
 
-- `APP` y `APP_SINGLE` se ejecutan por separado y no se referencian entre sí. Aplicar en ambas todo cambio común.
 - `racafeCore::load_modules()` carga todos los `.R` de `misc/` en el entorno global: no agregar `source()` ni dejar allí
   scripts sueltos, pruebas o copias.
-- No crear `www/` ni copiar recursos de Compartido. Si el cambio es de estilo, indicar que corresponde a
-  `Styles/plantilla.css` de ese repositorio y no modificarlo sin autorización.
+- Un módulo por archivo en `misc/modules/`, con su UI y su server. Una vista nueva requiere el mismo `tabName` en
+  `body.R` y `sidebar.R`, y una sola llamada a su server en `server.R`.
+- No crear `www/` ni copiar recursos de Compartido. Si el cambio es de estilo, indicar que corresponde a ese repositorio
+  y no modificarlo sin autorización.
 - Mantener `output$user`, `output$groups`, `BTN_Actualizar`, el preloader, los loaders y las notificaciones.
 - `session$user` y `session$groups` son información visual, no autorización.
 - `.gitignore` admite solo los tipos de archivo listados. No usar `git add -f` ni ampliar la lista sin solicitud.
@@ -44,7 +45,7 @@ El [README](README.md) explica la arquitectura, los patrones y el despliegue; co
 - Usar primero el archivo, ruta, símbolo o mensaje de error dado por el usuario.
 - Buscar coincidencias con `rg -n` en el directorio pertinente. Usar `rg --files` solo si falta la ruta.
 - Leer primero el bloque relevante. Ampliar a sus llamadas directas si hace falta entender el flujo.
-- Antes de cambiar o eliminar una función, un ID o un reactivo, buscar todos sus usos en ambas apps.
+- Antes de cambiar o eliminar una función, un ID o un reactivo, buscar todos sus usos en el proyecto.
 - Evitar árboles completos, archivos generados y relecturas de contenido que sigue vigente.
 - Agrupar consultas independientes. Ejecutar en secuencia las que dependan de un resultado previo.
 - Consultar documentación, historial o pruebas cuando resuelvan una duda concreta.
@@ -69,7 +70,7 @@ El [README](README.md) explica la arquitectura, los patrones y el despliegue; co
   3. Función estándar de R o componente nativo de Shiny o bs4Dash.
   4. Otra dependencia ya instalada.
 - Confirmar nombre y argumentos de los componentes en la fuente o en el paquete instalado; no inventarlos. Si no se
-  pueden consultar, seguir un uso existente en el repositorio e informarlo.
+  pueden consultar, seguir un uso existente en el proyecto e informarlo.
 - Corregir en el módulo propietario. Mantener IDs, namespaces, contratos reactivos y reglas de negocio.
 - Evitar helpers de un solo uso, abstracciones, dependencias y archivos nuevos sin necesidad concreta.
 - Mantener comentarios, formato y convenciones del código existente. Limitar el diff a las líneas del cambio.
@@ -114,13 +115,13 @@ El [README](README.md) explica la arquitectura, los patrones y el despliegue; co
 Comprobación sintáctica, sin dependencias. Reemplazar la ruta por el archivo modificado:
 
 ```sh
-Rscript -e 'invisible(parse("APP/server.R", encoding = "UTF-8"))'
+Rscript -e 'invisible(parse("server.R", encoding = "UTF-8"))'
 ```
 
 ## Git
 
-- Trabajar en una rama desde `main`. No hacer push directo a `main`, integrar pull requests ni reescribir historial
-  ajeno.
+- Trabajar en una rama desde la principal. No hacer push directo a la principal, integrar pull requests ni
+  reescribir historial ajeno.
 - Hacer commits acotados, con mensaje en español que describa el resultado.
 - Agregar archivos por ruta y revisar lo preparado antes de confirmar.
 - Abrir los pull requests como borrador, salvo indicación contraria.
@@ -139,7 +140,6 @@ Rscript -e 'invisible(parse("APP/server.R", encoding = "UTF-8"))'
 Antes de entregar, confirmar que:
 
 - El cambio cubre la solicitud y no incluye líneas ajenas a ella.
-- Lo común quedó igual en `APP` y `APP_SINGLE`.
 - No quedan referencias a elementos eliminados o renombrados.
 
 Informar archivos modificados o eliminados, cambio realizado, validación ejecutada y pendientes relevantes. Máximo 150
