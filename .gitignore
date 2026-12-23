@@ -1,8 +1,11 @@
-# Se ignora todo y solo se admiten scripts de R y Python; así no se suben datos, JSON ni credenciales
+# Se ignora todo y solo se admiten scripts de R y Python, R Markdown y Quarto; así no se suben datos, JSON ni credenciales
 *
 !*/
 !*.[rR]
 !*.py
+!*.[rR]md
+!*.qmd
+!_quarto.yml
 
 # Archivos propios del repositorio
 !.gitignore
