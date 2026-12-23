@@ -1,32 +1,16 @@
-# Archivos de sesion y proyecto de R/RStudio
-.Rhistory
-.Rapp.history
-.RData
-.RDataTmp
-.Ruserdata
-.Rproj.user/
-*.Rproj
+# Se ignora todo y solo se admiten scripts de R y Python; así no se suben datos, JSON ni credenciales
+*
+!*/
+!*.[rR]
+!*.py
 
-# Archivos locales con credenciales o configuracion sensible
-.Renviron
-.env
-.env.*
-!.env.example
+# Archivos propios del repositorio
+!.gitignore
+!README.md
+!LICENSE
 
-# Dependencias y artefactos locales de renv
-renv/library/
-renv/staging/
-renv/cellar/
-renv/python/
-
-# Artefactos generados por paquetes y comprobaciones
-*.tar.gz
-*.Rcheck/
-revdep/
-
-# Registros y archivos temporales
-*.log
-*.tmp
-*~
-.DS_Store
-Thumbs.db
+# Entornos locales: contienen scripts de terceros
+renv/
+.venv/
+venv/
+__pycache__/
