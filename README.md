@@ -152,8 +152,8 @@ estado de cada usuario va en `reactive()` o `reactiveVal()` dentro de `server`, 
 
 ### Control de versiones
 
-`.gitignore` ignora todo y admite solo `.R`, `.py`, `.Rmd`, `.qmd` y `_quarto.yml`, además de `README.md`, `LICENSE` y
-el propio `.gitignore`. Los HTML, PDF y demás resultados de los informes no se versionan.
+`.gitignore` ignora todo y admite solo `.R`, `.py`, `.Rmd`, `.qmd` y `_quarto.yml`, además de `README.md`, `AGENTS.md`,
+`LICENSE` y el propio `.gitignore`. Los HTML, PDF y demás resultados de los informes no se versionan.
 Quedan fuera `RData`, `rds`, `json`, `csv`, imágenes y credenciales. `DescargarPlantillaBs4Dash()` lo copia en la app.
 
 - Para admitir otro archivo, agregue una excepción, por ejemplo `!consultas/*.sql`.
