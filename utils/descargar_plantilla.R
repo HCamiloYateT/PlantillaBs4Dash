@@ -26,15 +26,17 @@ DescargarPlantillaBs4Dash <- function(tipo = c("dashboard", "single"), destino =
   }
   run_git(c("clone", "--depth=1", "--filter=blob:none", "--sparse", "--no-checkout", "--single-branch",
             "--branch", ref, "--", repo, tmp))
-  run_git(c("-C", tmp, "sparse-checkout", "set", "--no-cone", "--", paste0("/", folder, "/"), "/.gitignore"))
+  run_git(c("-C", tmp, "sparse-checkout", "set", "--no-cone", "--", paste0("/", folder, "/"), "/.gitignore", "/AGENTS.md"))
   run_git(c("-C", tmp, "checkout"))
   source <- file.path(tmp, folder)
   if (!file.exists(file.path(source, "global.R")) || !file.exists(file.path(source, "server.R"))) {
     stop("La referencia no contiene una aplicación completa: ", folder, call. = FALSE)
   }
   if (!dir.create(stage)) stop("No se pudo preparar el destino temporal.", call. = FALSE)
-  # El .gitignore del repositorio acompaña a la app para que el proyecto nuevo no suba datos ni credenciales.
-  files <- c(list.files(source, all.files = TRUE, no.. = TRUE, full.names = TRUE), file.path(tmp, ".gitignore"))
+  # Los estándares del repositorio acompañan a la app; una referencia antigua puede no incluirlos.
+  estandares <- file.path(tmp, c(".gitignore", "AGENTS.md"))
+  files <- c(list.files(source, all.files = TRUE, no.. = TRUE, full.names = TRUE),
+             estandares[file.exists(estandares)])
   if (!all(file.copy(files, stage, recursive = TRUE, copy.mode = TRUE))) {
     stop("No se pudo copiar la aplicación.", call. = FALSE)
   }
