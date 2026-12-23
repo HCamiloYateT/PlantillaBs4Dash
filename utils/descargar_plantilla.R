@@ -26,7 +26,8 @@ DescargarPlantillaBs4Dash <- function(tipo = c("dashboard", "single"), destino =
   }
   run_git(c("clone", "--depth=1", "--filter=blob:none", "--sparse", "--no-checkout", "--single-branch",
             "--branch", ref, "--", repo, tmp))
-  run_git(c("-C", tmp, "sparse-checkout", "set", "--no-cone", "--", paste0("/", folder, "/"), "/.gitignore", "/AGENTS.md"))
+  run_git(c("-C", tmp, "sparse-checkout", "set", "--no-cone", "--",
+            paste0("/", folder, "/"), "/.gitignore", "/AGENTS.md"))
   run_git(c("-C", tmp, "checkout"))
   source <- file.path(tmp, folder)
   if (!file.exists(file.path(source, "global.R")) || !file.exists(file.path(source, "server.R"))) {

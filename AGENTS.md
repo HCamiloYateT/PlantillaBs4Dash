@@ -120,8 +120,8 @@ Rscript -e 'invisible(parse("server.R", encoding = "UTF-8"))'
 
 ## Git
 
-- Trabajar en una rama desde la principal. No hacer push directo a la principal, integrar pull requests ni reescribir historial
-  ajeno.
+- Trabajar en una rama desde la principal. No hacer push directo a la principal, integrar pull requests ni
+  reescribir historial ajeno.
 - Hacer commits acotados, con mensaje en español que describa el resultado.
 - Agregar archivos por ruta y revisar lo preparado antes de confirmar.
 - Abrir los pull requests como borrador, salvo indicación contraria.
