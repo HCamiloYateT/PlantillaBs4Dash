@@ -57,7 +57,8 @@
     racafeForms::racafeDownloadHandler("exportar", validation, "demostracion.csv", function(file, values) {
       utils::write.csv(data.frame(nombre = values$nombre, valor = values$valor), file, row.names = FALSE)
     }, session = session)
-    loader <- racafeShiny::racafeLoader(session, type = "guardar", text = "Guardando información…", id = "panel")
+    tarjeta <- racafeShiny::racafePreloaderAnimado("guardar")
+    loader <- racafeShiny::racafeLoader(session, id = "panel", preloader = tarjeta)
     # Los datos de cálculo permanecen numéricos; el formato se aplica solo en outputs.
     datos <- shiny::reactive({
       shiny::req(is.numeric(input$valor), length(input$valor) == 1L, is.finite(input$valor))

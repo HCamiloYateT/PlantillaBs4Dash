@@ -111,7 +111,7 @@ options(
                "stringr", "later")
 .missing <- .required[!vapply(.required, requireNamespace, logical(1), quietly = TRUE)]
 if (length(.missing)) stop("Instale las dependencias: ", paste(.missing, collapse = ", "), call. = FALSE)
-if (utils::packageVersion("racafeShiny") < "1.5.0") stop("Actualice racafeShiny a >= 1.5.0.", call. = FALSE)
+if (utils::packageVersion("racafeShiny") < "1.7.0") stop("Actualice racafeShiny a >= 1.7.0.", call. = FALSE)
 if (utils::packageVersion("racafeForms") < "0.8.0") stop("Actualice racafeForms a >= 0.8.0.", call. = FALSE)
 
 # Comprobación de capacidades: no requiere publicar una versión para probar este borrador.
