@@ -55,7 +55,6 @@ remotes::install_github(repo, subdir = "racafeCore", dependencies = NA, upgrade 
 remotes::install_github(repo, subdir = "racafeGraph", dependencies = NA, upgrade = "never")
 remotes::install_github(repo, subdir = "racafeShiny", dependencies = NA, upgrade = "never")
 remotes::install_github(repo, subdir = "racafeForms", dependencies = NA, upgrade = "never")
-remotes::install_github("HCamiloYateT/racafe", dependencies = NA, upgrade = "never")
 remotes::install_github("HCamiloYateT/racafeModulos", dependencies = NA, upgrade = "never")
 ```
 
